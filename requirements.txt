@@ -1,0 +1,5 @@
+panda3d==1.10.16
+panda3d-gltf
+panda3d-simplepbr
+pytest
+ruff
