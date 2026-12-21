@@ -1,0 +1,16 @@
+pyproject.toml
+src/vehicle_combat/__init__.py
+src/vehicle_combat.egg-info/PKG-INFO
+src/vehicle_combat.egg-info/SOURCES.txt
+src/vehicle_combat.egg-info/dependency_links.txt
+src/vehicle_combat.egg-info/top_level.txt
+src/vehicle_combat/ai/__init__.py
+src/vehicle_combat/arena/__init__.py
+src/vehicle_combat/audio/__init__.py
+src/vehicle_combat/core/__init__.py
+src/vehicle_combat/data/__init__.py
+src/vehicle_combat/modes/__init__.py
+src/vehicle_combat/ui/__init__.py
+src/vehicle_combat/vehicles/__init__.py
+src/vehicle_combat/weapons/__init__.py
+tests/test_setup.py
