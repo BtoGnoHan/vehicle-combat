@@ -9,8 +9,8 @@ from vehicle_combat.vehicles.vehicle import Vehicle
 STEP = 1.0 / 60.0
 
 
-# def _world_with_ground() -> tuple[PhysicsWorld, NodePath]:
-def _world_with_ground() -> WorldAndRoot:
+def _world_with_ground() -> tuple[PhysicsWorld, NodePath]:
+    # def _world_with_ground() -> WorldAndRoot:
     physics = PhysicsWorld()
     root = NodePath("root")
     ground = BulletRigidBodyNode("ground")
