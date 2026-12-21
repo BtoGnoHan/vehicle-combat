@@ -1,6 +1,6 @@
 import pytest
 
-from vehicle_combat.core.follow_camera import clamp, orbit_offset
+from vehicle_combat.core.follow_camera import clamp, orbit_offset, smoothing_factor
 
 
 def test_camera_behind_when_heading_zero() -> None:
@@ -27,3 +27,9 @@ def test_clamp() -> None:
     assert clamp(50.0, 6.0, 40.0) == 40.0
     assert clamp(1.0, 6.0, 40.0) == 6.0
     assert clamp(10.0, 6.0, 40.0) == 10.0
+
+
+def test_smoothing_factor() -> None:
+    assert smoothing_factor(0.0, 6.0) == 0.0
+    assert smoothing_factor(10.0, 6.0) == pytest.approx(1.0, abs=1e-6)
+    assert smoothing_factor(0.1, 0.0) == 1.0

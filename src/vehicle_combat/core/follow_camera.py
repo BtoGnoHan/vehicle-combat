@@ -1,4 +1,4 @@
-"""Third-person camera that stays behind a target and looks at it."""
+"""Third-person chase camera that eases toward a spot behind the target."""
 
 import math
 
@@ -27,6 +27,13 @@ def orbit_offset(heading_deg: float, pitch_deg: float, distance: float) -> Vec3T
     )
 
 
+def smoothing_factor(dt: float, stiffness: float) -> float:
+    """Fraction (0..1) of the remaining distance to move this frame. FPS-independent."""
+    if stiffness <= 0.0:
+        return 1.0
+    return 1.0 - math.exp(-stiffness * dt)
+
+
 class FollowCamera:
     MIN_DISTANCE = 6.0
     MAX_DISTANCE = 40.0
@@ -40,12 +47,15 @@ class FollowCamera:
         target: NodePath,
         distance: float = 14.0,
         pitch_deg: float = 25.0,
+        stiffness: float = 6.0,
     ) -> None:
         self.camera = camera
         self.target = target
         self.distance = distance
         self.pitch_deg = pitch_deg
+        self.stiffness = stiffness
         self.orbit_deg = 0.0
+        self._initialized = False
 
     def update(self, dt: float, orbit_input: float, zoom_input: float) -> None:
         self.orbit_deg += orbit_input * self.ORBIT_SPEED_DEG * dt
@@ -57,10 +67,18 @@ class FollowCamera:
         heading = self.target.get_h() + self.orbit_deg
         offset_x, offset_y, offset_z = orbit_offset(heading, self.pitch_deg, self.distance)
         target_pos = self.target.get_pos()
-        self.camera.set_pos(
-            target_pos.x + offset_x, target_pos.y + offset_y, target_pos.z + offset_z
-        )
+        desired = Point3(target_pos.x + offset_x, target_pos.y + offset_y, target_pos.z + offset_z)
+
+        if self._initialized:
+            current = self.camera.get_pos()
+            factor = smoothing_factor(dt, self.stiffness)
+            desired = current + (desired - current) * factor
+        self._initialized = True
+
+        self.camera.set_pos(desired)
         self.camera.look_at(Point3(target_pos.x, target_pos.y, target_pos.z + self.LOOK_HEIGHT))
 
     def reset_orbit(self) -> None:
+        """Re-centre behind the target and snap there on the next update."""
         self.orbit_deg = 0.0
+        self._initialized = False

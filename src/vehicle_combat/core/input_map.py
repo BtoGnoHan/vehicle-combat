@@ -9,6 +9,7 @@ DEFAULT_KEY_MAP: ActionMap = {
     "s": "backward",
     "a": "turn_left",
     "d": "turn_right",
+    "space": "handbrake",
     "arrow_left": "cam_orbit_left",
     "arrow_right": "cam_orbit_right",
     "arrow_up": "cam_zoom_in",
