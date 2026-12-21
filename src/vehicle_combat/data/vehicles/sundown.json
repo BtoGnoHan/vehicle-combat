@@ -1,0 +1,45 @@
+{
+    "id": "sundown",
+    "display_name": "Sundown Coupe",
+    "description": "Balanced 70s muscle coupe. Good speed, fair armor, predictable handling.",
+    "color": [0.80, 0.45, 0.15, 1.0],
+    "chassis": {
+        "half_x": 1.0,
+        "half_y": 2.0,
+        "half_z": 0.4,
+        "offset_z": 0.6,
+        "mass": 800.0,
+        "linear_damping": 0.05,
+        "angular_damping": 0.3
+    },
+    "wheels": {
+        "radius": 0.45,
+        "width": 0.4,
+        "front_y": 1.4,
+        "rear_y": -1.4,
+        "half_track": 1.1,
+        "connection_z": 0.4,
+        "suspension_stiffness": 40.0,
+        "suspension_travel_cm": 40.0,
+        "damping_relaxation": 2.3,
+        "damping_compression": 4.4,
+        "friction_slip": 10.0,
+        "roll_influence": 0.1
+    },
+    "drive": {
+        "engine_force": 2500.0,
+        "reverse_force": 1200.0,
+        "brake_force": 60.0,
+        "handbrake_force": 120.0,
+        "coast_brake_force": 6.0,
+        "max_steer_deg": 32.0,
+        "steer_speed_deg": 120.0,
+        "steer_return_speed_deg": 180.0,
+        "reverse_threshold_kmh": 2.0
+    },
+    "abilities": {
+        "jump_speed": 6.0,
+        "jump_cooldown": 1.5,
+        "air_turn_rate_deg": 90.0
+    }
+}

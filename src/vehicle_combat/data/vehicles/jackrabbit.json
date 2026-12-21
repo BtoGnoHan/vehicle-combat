@@ -1,0 +1,45 @@
+{
+    "id": "jackrabbit",
+    "display_name": "Jackrabbit",
+    "description": "Light dune buggy. Quick and agile, jumps high, flips easily.",
+    "color": [0.85, 0.80, 0.25, 1.0],
+    "chassis": {
+        "half_x": 0.9,
+        "half_y": 1.7,
+        "half_z": 0.35,
+        "offset_z": 0.5,
+        "mass": 550.0,
+        "linear_damping": 0.05,
+        "angular_damping": 0.25
+    },
+    "wheels": {
+        "radius": 0.42,
+        "width": 0.45,
+        "front_y": 1.2,
+        "rear_y": -1.2,
+        "half_track": 1.0,
+        "connection_z": 0.35,
+        "suspension_stiffness": 35.0,
+        "suspension_travel_cm": 50.0,
+        "damping_relaxation": 2.2,
+        "damping_compression": 4.2,
+        "friction_slip": 12.0,
+        "roll_influence": 0.15
+    },
+    "drive": {
+        "engine_force": 2200.0,
+        "reverse_force": 1000.0,
+        "brake_force": 45.0,
+        "handbrake_force": 90.0,
+        "coast_brake_force": 4.0,
+        "max_steer_deg": 36.0,
+        "steer_speed_deg": 150.0,
+        "steer_return_speed_deg": 220.0,
+        "reverse_threshold_kmh": 2.0
+    },
+    "abilities": {
+        "jump_speed": 7.0,
+        "jump_cooldown": 1.2,
+        "air_turn_rate_deg": 120.0
+    }
+}

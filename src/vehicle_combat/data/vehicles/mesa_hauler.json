@@ -1,0 +1,45 @@
+{
+    "id": "mesa_hauler",
+    "display_name": "Mesa Hauler",
+    "description": "Heavy desert pickup. Slow to turn, hard to flip, shrugs off hits.",
+    "color": [0.30, 0.45, 0.35, 1.0],
+    "chassis": {
+        "half_x": 1.2,
+        "half_y": 2.6,
+        "half_z": 0.55,
+        "offset_z": 0.75,
+        "mass": 1400.0,
+        "linear_damping": 0.05,
+        "angular_damping": 0.4
+    },
+    "wheels": {
+        "radius": 0.6,
+        "width": 0.5,
+        "front_y": 1.8,
+        "rear_y": -1.8,
+        "half_track": 1.3,
+        "connection_z": 0.5,
+        "suspension_stiffness": 50.0,
+        "suspension_travel_cm": 45.0,
+        "damping_relaxation": 2.5,
+        "damping_compression": 4.6,
+        "friction_slip": 9.0,
+        "roll_influence": 0.05
+    },
+    "drive": {
+        "engine_force": 4200.0,
+        "reverse_force": 2000.0,
+        "brake_force": 100.0,
+        "handbrake_force": 180.0,
+        "coast_brake_force": 10.0,
+        "max_steer_deg": 28.0,
+        "steer_speed_deg": 90.0,
+        "steer_return_speed_deg": 140.0,
+        "reverse_threshold_kmh": 2.0
+    },
+    "abilities": {
+        "jump_speed": 4.5,
+        "jump_cooldown": 2.0,
+        "air_turn_rate_deg": 60.0
+    }
+}

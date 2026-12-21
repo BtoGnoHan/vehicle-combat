@@ -38,3 +38,14 @@ def test_clear() -> None:
     state.press("a")
     state.clear()
     assert state.is_idle()
+
+
+def test_was_pressed_only_on_first_frame() -> None:
+    state = InputState()
+    state.press("e")
+    assert state.was_pressed("jump")
+    state.end_frame()
+    assert not state.was_pressed("jump")
+    assert state.is_down("jump")
+    state.press("e")  # still held: not a new press
+    assert not state.was_pressed("jump")

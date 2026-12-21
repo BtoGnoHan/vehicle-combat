@@ -10,6 +10,9 @@ requires-python = ">=3.13"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+vehicle_combat = ["data/vehicles/*.json"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
